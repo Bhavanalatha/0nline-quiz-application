@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="My Online Quiz - test your knowledge across five categories.">
+  <title>My Online Quiz</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#">
+      <span class="brand-mark">Q</span> My Online Quiz
+    </a>
+    <span class="header-tag">LEARN · PLAY · GROW</span>
+  </header>
+
+  <main class="app-shell">
+
+    <!-- Welcome Screen -->
+    <section id="welcome-screen" class="panel welcome-screen">
+      <div class="welcome-icon">✦</div>
+      <p class="eyebrow">YOUR KNOWLEDGE, YOUR CHALLENGE</p>
+      <h1>Ready to test<br><span>what you know?</span></h1>
+      <p class="welcome-copy">
+        Choose a category, answer 10 questions, and see how well you score.
+        You have 15 minutes!
+      </p>
+
+      <label class="field-label" for="category-select">
+        Choose your quiz category
+      </label>
+
+      <select id="category-select" class="category-select">
+        <option value="All">All Categories</option>
+        <option value="General Knowledge">General Knowledge</option>
+        <option value="Computer Science">Computer Science</option>
+        <option value="Mathematics">Mathematics</option>
+        <option value="English">English</option>
+        <option value="Science">Science</option>
+      </select>
+
+      <button id="start-btn" class="btn btn-primary btn-large">
+        Start Quiz →
+      </button>
+
+      <div class="welcome-meta">
+        <span>◷ 15 minutes</span>
+        <span>◎ 10 questions</span>
+        <span>◇ Multiple choice</span>
+      </div>
+    </section>
+
+    <!-- Quiz Screen -->
+    <section id="quiz-screen" class="panel quiz-screen hidden">
+      <div class="quiz-topline">
+        <div>
+          <p class="eyebrow" id="category-label">GENERAL KNOWLEDGE</p>
+          <h2>Quiz time</h2>
+        </div>
+        <div class="timer" id="timer">
+          <span>◷</span>
+          <span id="time-text">15:00</span>
+        </div>
+      </div>
+
+      <div class="progress-row">
+        <span id="progress-label">Question 1 of 10</span>
+        <span id="progress-percent">10%</span>
+      </div>
+
+      <div class="progress-track">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+
+      <div class="question-card">
+        <div class="question-number" id="question-number">
+          QUESTION 01
+        </div>
+        <h3 id="question-text">Question goes here</h3>
+        <div id="options-list" class="options-list"></div>
+      </div>
+
+      <div class="quiz-footer">
+        <button id="prev-btn" class="btn btn-secondary">
+          ← Previous
+        </button>
+
+        <span id="answered-count" class="answered-count">
+          0 answered
+        </span>
+
+        <button id="next-btn" class="btn btn-primary">
+          Next Question →
+        </button>
+
+        <button id="submit-btn" class="btn btn-primary hidden">
+          Submit Quiz ✓
+        </button>
+      </div>
+    </section>
+
+    <!-- Result Screen -->
+    <section id="result-screen" class="panel result-screen hidden">
+      <div class="result-icon">🏆</div>
+      <p class="eyebrow">QUIZ COMPLETED</p>
+      <h2 id="result-message">Great effort!</h2>
+      <p class="result-copy" id="result-copy">
+        Here is how you performed.
+      </p>
+
+      <div class="score-circle">
+        <strong id="score-percent">0%</strong>
+        <span>YOUR SCORE</span>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat">
+          <strong id="total-stat">10</strong>
+          <span>Total Questions</span>
+        </div>
+
+        <div class="stat">
+          <strong id="correct-stat" class="green-text">0</strong>
+          <span>Correct Answers</span>
+        </div>
+
+        <div class="stat">
+          <strong id="wrong-stat" class="red-text">10</strong>
+          <span>Wrong Answers</span>
+        </div>
+
+        <div class="stat">
+          <strong id="marks-stat">0 / 10</strong>
+          <span>Final Score</span>
+        </div>
+      </div>
+
+      <div class="result-actions">
+        <button id="review-btn" class="btn btn-secondary">
+          Review Answers
+        </button>
+        <button id="restart-btn" class="btn btn-primary">
+          Try Again ↻
+        </button>
+      </div>
+    </section>
+
+    <!-- Answer Review Screen -->
+    <section id="review-screen" class="panel review-screen hidden">
+      <div class="review-heading">
+        <div>
+          <p class="eyebrow">ANSWER SUMMARY</p>
+          <h2>Review your answers</h2>
+        </div>
+        <button id="back-results-btn" class="btn btn-secondary">
+          ← Results
+        </button>
+      </div>
+
+      <div id="review-list" class="review-list"></div>
+
+      <button id="review-restart-btn" class="btn btn-primary btn-large">
+        Try Again ↻
+      </button>
+    </section>
+
+  </main>
+
+  <footer>
+    Made for curious minds <span>✦</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
